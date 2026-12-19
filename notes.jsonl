@@ -1,0 +1,56 @@
+{"id":"note-001","split":"train","slice":"direct","label":"scheduled","note":"Follow-up appointment confirmed for Tuesday morning."}
+{"id":"note-002","split":"train","slice":"direct","label":"scheduled","note":"Patient accepted the follow-up slot and it was booked."}
+{"id":"note-003","split":"train","slice":"direct","label":"scheduled","note":"The scheduling team set a return appointment for next month."}
+{"id":"note-004","split":"train","slice":"direct","label":"scheduled","note":"A return visit is on the calendar for Thursday."}
+{"id":"note-005","split":"train","slice":"direct","label":"scheduled","note":"Follow-up was scheduled before the patient left the office."}
+{"id":"note-006","split":"train","slice":"direct","label":"scheduled","note":"The clinic reserved and confirmed a time for the next visit."}
+{"id":"note-007","split":"train","slice":"direct","label":"scheduled","note":"Follow-up is booked on the calendar."}
+{"id":"note-008","split":"train","slice":"direct","label":"scheduled","note":"Staff scheduled the return visit and sent confirmation."}
+{"id":"note-009","split":"train","slice":"direct","label":"requested","note":"Patient requested an appointment for follow-up."}
+{"id":"note-010","split":"train","slice":"direct","label":"requested","note":"A follow-up scheduling request was sent to the front desk."}
+{"id":"note-011","split":"train","slice":"direct","label":"requested","note":"Patient asked the clinic to call with available times."}
+{"id":"note-012","split":"train","slice":"direct","label":"requested","note":"Please arrange a return appointment in four weeks."}
+{"id":"note-013","split":"train","slice":"direct","label":"requested","note":"The family called to request a follow-up time."}
+{"id":"note-014","split":"train","slice":"direct","label":"requested","note":"Follow-up was recommended and the patient asked for an appointment."}
+{"id":"note-015","split":"train","slice":"direct","label":"requested","note":"The clinic received a request for a return visit. Booking is pending."}
+{"id":"note-016","split":"train","slice":"direct","label":"requested","note":"Patient is waiting for the scheduler to offer an appointment."}
+{"id":"note-017","split":"train","slice":"direct","label":"canceled","note":"The follow-up appointment was canceled by the patient."}
+{"id":"note-018","split":"train","slice":"direct","label":"canceled","note":"Staff removed the return appointment from the calendar."}
+{"id":"note-019","split":"train","slice":"direct","label":"canceled","note":"The clinic canceled the scheduled follow-up slot."}
+{"id":"note-020","split":"train","slice":"direct","label":"canceled","note":"Patient called off the planned return visit."}
+{"id":"note-021","split":"train","slice":"direct","label":"canceled","note":"Follow-up is canceled and no replacement was booked."}
+{"id":"note-022","split":"train","slice":"direct","label":"canceled","note":"The planned return appointment was withdrawn."}
+{"id":"note-023","split":"train","slice":"direct","label":"canceled","note":"Scheduling marked the upcoming follow-up visit canceled."}
+{"id":"note-024","split":"train","slice":"direct","label":"canceled","note":"The confirmed return visit was subsequently canceled."}
+{"id":"note-025","split":"train","slice":"direct","label":"unknown","note":"The intake form lists emergency contact information."}
+{"id":"note-026","split":"train","slice":"direct","label":"unknown","note":"Staff recorded that the patient received a copy of the visit summary."}
+{"id":"note-027","split":"train","slice":"direct","label":"unknown","note":"The insurance information was reviewed during check-in."}
+{"id":"note-028","split":"train","slice":"direct","label":"unknown","note":"The note describes the visit and contains no scheduling details."}
+{"id":"note-029","split":"train","slice":"direct","label":"unknown","note":"The records team confirmed that the mailing address had changed."}
+{"id":"note-030","split":"train","slice":"direct","label":"unknown","note":"The clinic recorded a message about the patient portal."}
+{"id":"note-031","split":"train","slice":"direct","label":"unknown","note":"The visit ended after instructions were reviewed."}
+{"id":"note-032","split":"train","slice":"direct","label":"unknown","note":"The note mentions a prior appointment only."}
+{"id":"note-033","split":"test","slice":"paraphrase","label":"scheduled","note":"The front desk put a return visit on next Friday's calendar and the patient agreed to the time."}
+{"id":"note-034","split":"test","slice":"paraphrase","label":"requested","note":"The patient wants to come back and left a callback number so the desk can find a slot."}
+{"id":"note-035","split":"test","slice":"paraphrase","label":"canceled","note":"At the patient's request the desk released the held return slot. The calendar shows no replacement."}
+{"id":"note-036","split":"test","slice":"paraphrase","label":"unknown","note":"The family asked for a copy of the after-visit paperwork and confirmed their email address."}
+{"id":"note-037","split":"test","slice":"negation","label":"scheduled","note":"The morning slot was unavailable, but the patient accepted and confirmed an afternoon return appointment."}
+{"id":"note-038","split":"test","slice":"negation","label":"requested","note":"A return visit was requested. No appointment was reserved before the call ended."}
+{"id":"note-039","split":"test","slice":"negation","label":"canceled","note":"The patient canceled the return visit and said they do not want a new appointment yet."}
+{"id":"note-040","split":"test","slice":"negation","label":"unknown","note":"The note says no scheduling discussion took place. It gives no current follow-up status."}
+{"id":"note-041","split":"test","slice":"timeline","label":"scheduled","note":"An earlier return appointment was canceled. During today's call the desk confirmed a replacement booking for Monday."}
+{"id":"note-042","split":"test","slice":"timeline","label":"requested","note":"A return visit was canceled last week. Today the patient asked for a new appointment and is waiting for a time."}
+{"id":"note-043","split":"test","slice":"timeline","label":"canceled","note":"The return visit had been confirmed yesterday. At the end of today's call the patient canceled it."}
+{"id":"note-044","split":"test","slice":"timeline","label":"unknown","note":"The chart lists a return visit from last year. Today's addendum concerns a change of address."}
+{"id":"note-045","split":"test","slice":"ambiguity","label":"scheduled","note":"The clinician suggested a return visit. Later in the note the front desk confirms the exact slot was booked and accepted."}
+{"id":"note-046","split":"test","slice":"ambiguity","label":"requested","note":"A return appointment is recommended and the desk received the request. The patient will choose a date after checking work hours."}
+{"id":"note-047","split":"test","slice":"ambiguity","label":"canceled","note":"A staff member recorded a placeholder on the calendar, then marked the previously booked return visit canceled. There is no replacement request."}
+{"id":"note-048","split":"test","slice":"ambiguity","label":"unknown","note":"The form contains a generic reminder to schedule follow-up as needed. It records no current request or booking."}
+{"id":"note-049","split":"test","slice":"paraphrase","label":"scheduled","note":"The clinic and patient settled on a time next week, and the return slot now appears in the booking system."}
+{"id":"note-050","split":"test","slice":"paraphrase","label":"requested","note":"The scheduler received a message asking for a return visit and needs to respond with options."}
+{"id":"note-051","split":"test","slice":"paraphrase","label":"canceled","note":"The return visit was taken off the schedule at the clinician's request. The team did not set a new date."}
+{"id":"note-052","split":"test","slice":"paraphrase","label":"unknown","note":"The note describes the discussion at today's visit and says the written summary was handed to the patient."}
+{"id":"note-053","split":"test","slice":"negation","label":"scheduled","note":"The return appointment is confirmed for Wednesday. The patient said there is no need to cancel."}
+{"id":"note-054","split":"test","slice":"negation","label":"requested","note":"Staff were asked to arrange a return appointment. They have not confirmed a time."}
+{"id":"note-055","split":"test","slice":"negation","label":"canceled","note":"The appointment was canceled and staff explicitly stated that it was not rebooked."}
+{"id":"note-056","split":"test","slice":"negation","label":"unknown","note":"No one asked for an appointment, and the note gives no evidence of any current booking."}

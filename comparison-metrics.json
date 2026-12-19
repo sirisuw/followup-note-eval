@@ -1,0 +1,144 @@
+{
+  "dataset_sha256": "75530eedd98e975281bc7439aef1eafacf3c461640a8f69f41662d99d6912e01",
+  "train_size": 32,
+  "test_size": 24,
+  "models": {
+    "naive_bayes": {
+      "notes": 24,
+      "correct": 18,
+      "accuracy": 0.75,
+      "macro_f1": 0.7256410256410256,
+      "invalid_outputs": 0,
+      "per_label": {
+        "scheduled": {
+          "support": 6,
+          "precision": 0.8333333333333334,
+          "recall": 0.8333333333333334,
+          "f1": 0.8333333333333334
+        },
+        "requested": {
+          "support": 6,
+          "precision": 0.7142857142857143,
+          "recall": 0.8333333333333334,
+          "f1": 0.7692307692307692
+        },
+        "canceled": {
+          "support": 6,
+          "precision": 0.6666666666666666,
+          "recall": 1.0,
+          "f1": 0.8
+        },
+        "unknown": {
+          "support": 6,
+          "precision": 1.0,
+          "recall": 0.3333333333333333,
+          "f1": 0.5
+        }
+      },
+      "confusion": {
+        "scheduled": {
+          "scheduled": 5,
+          "requested": 0,
+          "canceled": 1,
+          "unknown": 0,
+          "invalid": 0
+        },
+        "requested": {
+          "scheduled": 0,
+          "requested": 5,
+          "canceled": 1,
+          "unknown": 0,
+          "invalid": 0
+        },
+        "canceled": {
+          "scheduled": 0,
+          "requested": 0,
+          "canceled": 6,
+          "unknown": 0,
+          "invalid": 0
+        },
+        "unknown": {
+          "scheduled": 1,
+          "requested": 2,
+          "canceled": 1,
+          "unknown": 2,
+          "invalid": 0
+        }
+      }
+    },
+    "ollama/llama3.2:1b": {
+      "notes": 24,
+      "correct": 13,
+      "accuracy": 0.5416666666666666,
+      "macro_f1": 0.553030303030303,
+      "invalid_outputs": 0,
+      "per_label": {
+        "scheduled": {
+          "support": 6,
+          "precision": 0.35714285714285715,
+          "recall": 0.8333333333333334,
+          "f1": 0.5
+        },
+        "requested": {
+          "support": 6,
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6666666666666666
+        },
+        "canceled": {
+          "support": 6,
+          "precision": 0.6,
+          "recall": 0.5,
+          "f1": 0.5454545454545454
+        },
+        "unknown": {
+          "support": 6,
+          "precision": 1.0,
+          "recall": 0.3333333333333333,
+          "f1": 0.5
+        }
+      },
+      "confusion": {
+        "scheduled": {
+          "scheduled": 5,
+          "requested": 0,
+          "canceled": 1,
+          "unknown": 0,
+          "invalid": 0
+        },
+        "requested": {
+          "scheduled": 2,
+          "requested": 3,
+          "canceled": 1,
+          "unknown": 0,
+          "invalid": 0
+        },
+        "canceled": {
+          "scheduled": 3,
+          "requested": 0,
+          "canceled": 3,
+          "unknown": 0,
+          "invalid": 0
+        },
+        "unknown": {
+          "scheduled": 4,
+          "requested": 0,
+          "canceled": 0,
+          "unknown": 2,
+          "invalid": 0
+        }
+      }
+    }
+  },
+  "inference": {
+    "ollama_version": "0.40.24",
+    "model": "llama3.2:1b",
+    "model_digest": "baf6a787fdffd633537aa2eb51cfd54cb93ff08e28040095462bb63daf552878",
+    "parameter_size": "1.2B",
+    "quantization": "Q8_0",
+    "temperature": 0,
+    "seed": 42,
+    "max_generated_tokens": 64,
+    "prompt_type": "zero-shot label definitions with structured JSON output"
+  }
+}
