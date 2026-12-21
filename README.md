@@ -1,58 +1,40 @@
-# Follow-up Note Evaluation
+# Appointment Status Classification
 
-Can a language model distinguish a confirmed appointment from a request, a cancellation, or a note with no current follow-up status? This evaluation compares a trained text classifier with local Llama 3.2 on fictional appointment notes. All examples are synthetic and describe scheduling documentation.
+A local evaluation of whether a model can classify the latest appointment status in a short note. The experiment compares a trained multinomial naive Bayes baseline with zero-shot Llama 3.2 1B running in Ollama.
+
+The [dataset](notes.jsonl) contains 56 synthetic scheduling notes. The baseline trains on 32 notes. Both models are evaluated on the same 24 held-out notes using four labels: scheduled, requested, canceled, and unknown.
 
 ## Results
 
-Both models scored the **same 24 held-out notes**. The naive Bayes classifier was trained on 32 labeled examples. Llama received a fixed zero-shot prompt that defined the four labels and required a structured JSON response.
-
-| Model | Correct | Accuracy | Macro F1 | Invalid responses |
-| --- | ---: | ---: | ---: | ---: |
-| Multinomial naive Bayes | **18/24** | **75.0%** | **0.726** | 0 |
-| Llama 3.2 1B, local Ollama | 13/24 | 54.2% | 0.553 | 0 |
-
-| Scenario | Notes | Naive Bayes | Llama 3.2 1B |
+| Model | Correct | Accuracy | Macro F1 |
 | --- | ---: | ---: | ---: |
-| Paraphrase | 8 | 8/8 | 5/8 |
-| Negation | 8 | 5/8 | 7/8 |
-| Timeline | 4 | 2/4 | 0/4 |
-| Ambiguity | 4 | 3/4 | 1/4 |
+| Naive Bayes | 18/24 | 75.0% | 0.726 |
+| Llama 3.2 1B | 13/24 | 54.2% | 0.553 |
 
-Llama got more negation examples right, while the trained baseline scored higher overall. Both produced valid labels on every note. The same setup reproduced all 48 predictions in a second live run.
+| Scenario | Naive Bayes | Llama 3.2 1B |
+| --- | ---: | ---: |
+| Paraphrase | 8/8 | 5/8 |
+| Negation | 5/8 | 7/8 |
+| Timeline | 2/4 | 0/4 |
+| Ambiguity | 3/4 | 1/4 |
 
-### What went wrong
+Both models missed a note that described an appointment being canceled and then rebooked. They returned `canceled` instead of `scheduled`. Llama correctly handled more negation cases, and the baseline scored higher overall. Two reruns reproduced all 48 published predictions. With only four timeline examples, the next experiment should expand that group in a fresh test set.
 
-- **Latest event matters.** In note-041, an appointment was canceled and subsequently rebooked. Both models returned `canceled` when the reference label was `scheduled`.
-- **Confirmation of a different action can mislead.** In note-036, the family confirmed an email address. Llama returned `scheduled` even though there was no booking evidence.
-- **Llama handled some explicit negatives correctly.** In note-056, no appointment was requested and the note recorded no booking. Llama correctly returned `unknown`; the baseline returned `requested`.
-
-For a scheduling team, the practical takeaway is to pay particular attention to notes with multiple events and verify the most recent status before acting. The four timeline cases make that error visible, while their small number limits the strength of the comparison.
-
-## How the evaluation works
-
-- **Labels.** `scheduled`, `requested`, `canceled`, and `unknown`. Use the latest documented disposition. A generic suggestion to schedule a visit is unknown unless the note records an active request or booking.
-- **Baseline.** A multinomial naive Bayes classifier uses words and bigrams with Laplace smoothing. It learns exclusively from the training split.
-- **Llama.** Ollama ran `llama3.2:1b` locally using temperature 0, seed 42, and a JSON schema. The [comparison metrics](comparison-metrics.json) record the Ollama version, model digest, and data hash, as well as confusion matrices and class-level metrics.
-- **Audit trail.** [Held-out predictions](heldout-predictions.csv) list each reference label and both predictions. [SQL analysis](error_analysis.sql) joins predictions to the held-out notes and groups errors by scenario.
-- **Scope.** The reference labels were created for these 56 synthetic examples. The experiment compares these two model setups on this sample. A broader test with independent labels is needed before using the results in a real scheduling workflow.
+[Held-out predictions](heldout-predictions.csv) · [Comparison metrics and model settings](comparison-metrics.json) · [SQL error analysis](error_analysis.sql)
 
 ## Reproduce
 
-Run the baseline with Python 3.10 or newer. It uses the standard library.
+Run the baseline with Python 3.10 or later. It uses the standard library.
 
-```powershell
+```sh
 python evaluate.py
 ```
 
-With a local Ollama server running on port 11434, pull the same model tag and run both models.
+To run both models, start Ollama locally, then run:
 
-```powershell
+```sh
 ollama pull llama3.2:1b
 python evaluate.py --ollama-model llama3.2:1b --output runs/llama-comparison
 ```
 
-Open the output folder for `metrics.json` and `predictions.sqlite`. The model tag can change over time; compare its digest with the published metadata when reproducing the result. [Ollama Windows setup](https://docs.ollama.com/windows) · [Llama 3.2 model](https://ollama.com/library/llama3.2) · [Structured outputs](https://docs.ollama.com/capabilities/structured-outputs)
-
-## Next experiment
-
-Create separate development examples with old and new appointment states, then revise the prompt to distinguish the latest confirmed event from a historical one. Evaluate the revision on a fresh held-out set to see whether timeline accuracy improves without sacrificing negation accuracy.
+Each run writes `metrics.json` and `predictions.sqlite`. Use the saved dataset fingerprint and model digest to check that a rerun uses the same inputs. If Ollama is unavailable, the evaluator saves the baseline in a separate `baseline-only` folder and exits with an error.

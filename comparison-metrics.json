@@ -1,5 +1,5 @@
 {
-  "dataset_sha256": "75530eedd98e975281bc7439aef1eafacf3c461640a8f69f41662d99d6912e01",
+  "dataset_sha256": "f1c41caad932e98d9635a9d051a37ffd66084cf32ad7669c6d4759c4266368a1",
   "train_size": 32,
   "test_size": 24,
   "models": {
@@ -134,11 +134,14 @@
     "ollama_version": "0.40.24",
     "model": "llama3.2:1b",
     "model_digest": "baf6a787fdffd633537aa2eb51cfd54cb93ff08e28040095462bb63daf552878",
-    "parameter_size": "1.2B",
-    "quantization": "Q8_0",
     "temperature": 0,
     "seed": 42,
-    "max_generated_tokens": 64,
-    "prompt_type": "zero-shot label definitions with structured JSON output"
+    "max_generated_tokens": 64
+  },
+  "provenance": {
+    "dataset_commit": "6c3ddf6a68bdfb2a7fb52b23e5958505b2b77355",
+    "comparison_runs": 2,
+    "matched_predictions": 48,
+    "matches_published_predictions": true
   }
 }

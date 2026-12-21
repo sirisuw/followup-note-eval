@@ -16,7 +16,8 @@ from urllib.request import ProxyHandler, Request, build_opener
 ROOT = Path(__file__).resolve().parent
 LABELS = ("scheduled", "requested", "canceled", "unknown")
 INVALID = "invalid"
-OLLAMA = "http://127.0.0.1:11434/api/chat"
+OLLAMA = "http://127.0.0.1:11434/api"
+LLAMA_OPTIONS = {"temperature": 0, "seed": 42, "num_predict": 64}
 LOCAL_HTTP = build_opener(ProxyHandler({}))
 SCHEMA = {
     "type": "object",
@@ -83,20 +84,40 @@ class TextBaseline:
         return max(LABELS, key=score)
 
 
+def ollama_json(endpoint, timeout, payload=None):
+    body = json.dumps(payload).encode("utf-8") if payload is not None else None
+    request = Request(f"{OLLAMA}/{endpoint}", data=body, headers={"Content-Type": "application/json"})
+    with LOCAL_HTTP.open(request, timeout=timeout) as response:
+        return json.load(response)
+
+
+def llama_metadata(model, timeout):
+    version = ollama_json("version", timeout)["version"]
+    for entry in ollama_json("tags", timeout)["models"]:
+        if entry.get("name") == model or entry.get("name") == f"{model}:latest":
+            return {
+                "ollama_version": version,
+                "model": entry["name"],
+                "model_digest": entry["digest"],
+                "temperature": LLAMA_OPTIONS["temperature"],
+                "seed": LLAMA_OPTIONS["seed"],
+                "max_generated_tokens": LLAMA_OPTIONS["num_predict"],
+            }
+    raise ValueError(f"Model {model!r} is not installed locally")
+
+
 def llama_predict(note, model, timeout):
     payload = {
         "model": model,
         "stream": False,
         "format": SCHEMA,
-        "options": {"temperature": 0, "seed": 42, "num_predict": 64},
+        "options": LLAMA_OPTIONS,
         "messages": [
             {"role": "system", "content": PROMPT},
             {"role": "user", "content": note},
         ],
     }
-    request = Request(OLLAMA, data=json.dumps(payload).encode(), headers={"Content-Type": "application/json"})
-    with LOCAL_HTTP.open(request, timeout=timeout) as response:
-        result = json.load(response)
+    result = ollama_json("chat", timeout, payload)
     try:
         decoded = json.loads(result["message"]["content"])
         if isinstance(decoded, dict) and set(decoded) == {"label"} and decoded["label"] in LABELS:
@@ -133,7 +154,7 @@ def measure(test, predicted):
     }
 
 
-def save_results(output, train, test, predictions):
+def save_results(output, train, test, predictions, inference=None):
     output.mkdir(parents=True, exist_ok=True)
     summary = {
         "dataset_sha256": sha256((ROOT / "notes.jsonl").read_bytes()).hexdigest(),
@@ -141,6 +162,8 @@ def save_results(output, train, test, predictions):
         "test_size": len(test),
         "models": {name: measure(test, guesses) for name, guesses in predictions.items()},
     }
+    if inference is not None:
+        summary["inference"] = inference
     (output / "metrics.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
     with sqlite3.connect(output / "predictions.sqlite") as database:
         database.executescript("""
@@ -179,15 +202,19 @@ def main():
     train, test = load_notes(ROOT / "notes.jsonl")
     baseline = TextBaseline(train)
     predictions = {"naive_bayes": [baseline.predict(row["note"]) for row in test]}
+    inference = None
     if args.ollama_model:
         try:
-            predictions[f"ollama/{args.ollama_model}"] = [
-                llama_predict(row["note"], args.ollama_model, args.timeout) for row in test
+            inference = llama_metadata(args.ollama_model, args.timeout)
+            model = inference["model"]
+            predictions[f"ollama/{model}"] = [
+                llama_predict(row["note"], model, args.timeout) for row in test
             ]
-        except (HTTPError, URLError, TimeoutError) as error:
-            save_results(args.output, train, test, predictions)
-            parser.exit(2, f"Local model run incomplete: {error}. Check Ollama and the installed model tag.\n")
-    save_results(args.output, train, test, predictions)
+        except (HTTPError, URLError, TimeoutError, ValueError, KeyError) as error:
+            fallback = args.output / "baseline-only"
+            save_results(fallback, train, test, predictions)
+            parser.exit(2, f"Local model run incomplete: {error}. Baseline results saved in {fallback}.\n")
+    save_results(args.output, train, test, predictions, inference)
 
 
 if __name__ == "__main__":

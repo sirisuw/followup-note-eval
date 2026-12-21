@@ -1,0 +1,2 @@
+# Preserve the notes file's bytes across Git checkout settings.
+notes.jsonl -text
