@@ -1,6 +1,6 @@
-# Appointment Status Classification
+# Local Llama Experiment
 
-A local evaluation of whether a model can classify the latest appointment status in a short note. The experiment compares a trained multinomial naive Bayes baseline with zero-shot Llama 3.2 1B running in Ollama.
+A small experiment with Llama 3.2 1B running locally through Ollama. The task is to identify the latest appointment status in synthetic scheduling notes. A trained naive Bayes classifier provides a baseline for the zero-shot Llama run.
 
 The [dataset](notes.jsonl) contains 56 synthetic scheduling notes. The baseline trains on 32 notes. Both models are evaluated on the same 24 held-out notes using four labels: scheduled, requested, canceled, and unknown.
 
